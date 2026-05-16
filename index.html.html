@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Movatis — Catalogue Pool Technologie 2026</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --b1:#4081C3;--b2:#6F98CE;--b3:#9AB3DC;
+  --dk:#0a1628;--dk2:#0f2347;
+  --sf:rgba(255,255,255,0.05);--sf2:rgba(255,255,255,0.09);
+  --br:rgba(64,129,195,0.25);--bra:rgba(64,129,195,0.5);
+  --tx:#E8F0FB;--mu:#7FA0C8;--wh:#fff;
+  --gd:#F0C040;--gr:#3DBE8A;--rd:#E05050;
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:linear-gradient(160deg,var(--dk) 0%,var(--dk2) 100%);min-height:100vh;color:var(--tx);overflow-x:hidden}
+
+.hdr{background:rgba(10,22,40,0.97);border-bottom:1px solid var(--br);padding:14px 24px 12px;position:sticky;top:0;z-index:100;backdrop-filter:blur(16px)}
+.hi{max-width:1300px;margin:0 auto}
+.ht{display:flex;align-items:center;gap:14px;margin-bottom:12px;flex-wrap:wrap}
+.logo{height:34px;object-fit:contain}
+.hsep{width:1px;height:28px;background:var(--br);flex-shrink:0}
+.htxt{font-size:12px;color:var(--mu)}
+.htxt b{color:var(--b3);font-size:10px;display:block;margin-top:1px}
+.htag{margin-left:auto;background:rgba(64,129,195,0.18);border:1px solid var(--br);color:var(--b3);font-size:10px;font-weight:600;padding:4px 10px;border-radius:20px;letter-spacing:.5px;white-space:nowrap}
+
+/* SEARCH */
+.sw{position:relative}
+.sb{width:100%;background:rgba(255,255,255,0.06);border:1.5px solid var(--br);border-radius:10px;padding:11px 42px 11px 38px;font-family:monospace;font-size:13px;color:var(--tx);outline:none;transition:all .2s;letter-spacing:.3px}
+.sb::placeholder{color:var(--mu);font-family:'Segoe UI',sans-serif;font-size:12px;letter-spacing:0}
+.sb:focus{border-color:var(--b1);background:rgba(64,129,195,0.1);box-shadow:0 0 0 3px rgba(64,129,195,0.15)}
+.si{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mu);font-size:15px;pointer-events:none}
+.cb{position:absolute;right:11px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.1);border:none;color:var(--mu);cursor:pointer;width:22px;height:22px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:13px;transition:all .15s}
+.cb:hover{background:rgba(255,255,255,0.2);color:white}
+.cb.v{display:flex}
+
+/* AUTOCOMPLETE */
+.ac{position:absolute;top:calc(100% + 5px);left:0;right:0;background:#0e1f3a;border:1px solid var(--br);border-radius:10px;max-height:290px;overflow-y:auto;z-index:300;box-shadow:0 20px 50px rgba(0,0,0,.6);display:none}
+.ac.op{display:block}
+.ar{padding:9px 14px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.04);display:flex;align-items:center;gap:10px;transition:background .1s}
+.ar:last-child{border-bottom:none}
+.ar:hover,.ar.sel{background:rgba(64,129,195,0.2)}
+.ar-ref{font-family:monospace;font-size:10px;color:var(--b3);min-width:180px;flex-shrink:0}
+.ar-name{font-size:12px;color:var(--tx)}
+.ar-sec{font-size:10px;color:var(--mu);margin-left:auto;white-space:nowrap}
+.ar-price{font-size:11px;color:var(--b3);font-weight:600;white-space:nowrap;margin-left:6px}
+.no-r{padding:14px;text-align:center;color:var(--mu);font-size:12px}
+
+/* MAIN */
+.main{max-width:1300px;margin:0 auto;padding:22px 24px 60px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{background:var(--sf);border:1px solid var(--br);border-radius:7px;padding:5px 11px;font-size:10px;color:var(--mu)}
+.chip b{color:var(--tx);font-size:11px}
+.rcnt{font-size:11px;color:var(--mu);margin-bottom:13px}
+.rcnt span{color:var(--b3);font-weight:600}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:13px}
+.sh{grid-column:1/-1;padding:11px 0 4px;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--b2);border-bottom:1px solid var(--br);display:flex;align-items:center;gap:9px}
+.sh span{color:var(--mu);font-weight:400;font-size:9px}
+
+/* CARD — affiche uniquement tarif public HT */
+.card{background:var(--sf);border:1px solid var(--br);border-radius:12px;padding:16px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--cc,var(--b1));opacity:.7}
+.card:hover{border-color:var(--b1);transform:translateY(-2px);box-shadow:0 10px 32px rgba(64,129,195,.15)}
+.c-sec{font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--mu);margin-bottom:5px}
+.c-name{font-size:14px;font-weight:600;color:white;margin-bottom:4px;line-height:1.3}
+.c-ref{font-family:monospace;font-size:9px;color:var(--b3);margin-bottom:9px}
+.c-specs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}
+.sp{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:5px;padding:2px 7px;font-size:10px;color:var(--mu)}
+.sp b{color:var(--tx)}
+/* Prix card : uniquement tarif public HT */
+.c-prix{border-top:1px solid rgba(255,255,255,.06);padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.c-pub{font-size:14px;font-weight:700;color:var(--tx)}
+.c-pub small{font-size:9px;color:var(--mu);font-weight:400;display:block}
+.c-tag{font-size:9px;color:var(--mu);background:var(--sf2);border:1px solid var(--br);border-radius:5px;padding:2px 8px}
+
+/* PANEL */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:400;display:none;backdrop-filter:blur(4px)}
+.ov.op{display:block}
+.panel{position:fixed;right:0;top:0;bottom:0;width:min(560px,100vw);background:#0c1a30;z-index:500;transform:translateX(100%);transition:transform .3s cubic-bezier(.32,.72,0,1);overflow-y:auto;box-shadow:-16px 0 50px rgba(0,0,0,.5)}
+.panel.op{transform:translateX(0)}
+.ph{padding:18px;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--br)}
+.phc{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.1);border:none;color:white;width:28px;height:28px;border-radius:6px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.phc:hover{background:rgba(255,255,255,.2)}
+.ph-badge{display:inline-block;background:rgba(64,129,195,.25);border:1px solid var(--b1);color:var(--b3);font-size:9px;font-weight:600;padding:2px 9px;border-radius:20px;letter-spacing:.5px;margin-bottom:7px}
+.ph-title{font-size:22px;font-weight:700;color:white;line-height:1.2}
+.ph-ref{font-family:monospace;font-size:11px;color:var(--b3);margin-top:4px}
+.pb{padding:18px}
+
+/* BLOC PRIX PANEL — logique claire */
+.prix-panel{background:var(--sf);border:1px solid var(--br);border-radius:10px;padding:16px;margin-bottom:18px}
+.px-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.px-row:last-child{border-bottom:none}
+.px-label{font-size:11px;color:var(--mu)}
+.px-val{font-size:16px;font-weight:700;color:var(--tx)}
+.px-val.gold{color:var(--gd)}
+.px-val.blue{color:var(--b3)}
+.px-val.small{font-size:13px;font-weight:400;color:var(--mu)}
+/* Bouton afficher prix achat — dans le panel */
+.achat-btn{width:100%;background:rgba(64,129,195,0.12);border:1px solid rgba(64,129,195,0.3);color:var(--b3);padding:9px 14px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;transition:all .2s;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:7px}
+.achat-btn:hover{background:rgba(64,129,195,0.22);border-color:var(--b1)}
+.achat-btn.revealed{background:rgba(240,192,64,0.1);border-color:rgba(240,192,64,0.35);color:var(--gd)}
+.achat-zone{display:none;margin-top:10px;background:rgba(240,192,64,0.06);border:1px solid rgba(240,192,64,0.25);border-radius:8px;padding:12px}
+.achat-zone.show{display:block}
+.az-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.az-row:last-child{border-bottom:none}
+.az-l{font-size:11px;color:var(--mu)}
+.az-v{font-size:15px;font-weight:700;color:var(--gd)}
+.az-v.sm{font-size:11px;color:var(--gr);font-weight:600}
+
+/* SECTIONS panel */
+.ps{margin-bottom:16px}
+.ps-ttl{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--b2);margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.ps-ttl::after{content:'';flex:1;height:1px;background:var(--br)}
+.pts{list-style:none}
+.pts li{padding:5px 0 5px 17px;position:relative;font-size:12px;color:#C0D4EC;border-bottom:1px solid rgba(255,255,255,.04);line-height:1.4}
+.pts li:last-child{border-bottom:none}
+.pts li::before{content:'▸';position:absolute;left:0;color:var(--b1);font-size:10px;top:7px}
+.liv{display:flex;flex-direction:column;gap:4px}
+.li{background:var(--sf);border:1px solid rgba(255,255,255,.06);border-radius:6px;padding:6px 10px;font-size:11px;color:var(--tx);display:flex;align-items:center;gap:6px}
+.li::before{content:'✓';color:var(--gr);font-size:11px;flex-shrink:0}
+.gar{background:rgba(224,80,80,.07);border:1px solid rgba(224,80,80,.2);border-radius:7px;padding:9px 13px;font-size:11px;color:#F0A0A0;display:flex;align-items:center;gap:7px}
+.gar::before{content:'🛡';font-size:15px;flex-shrink:0}
+
+/* COPIER */
+.copy-w{margin-bottom:16px}
+.copy-ta{width:100%;background:rgba(0,0,0,.3);border:1px solid var(--br);border-radius:8px;padding:11px;font-size:11px;color:var(--tx);font-family:monospace;line-height:1.6;resize:vertical;min-height:90px;outline:none}
+.copy-ta:focus{border-color:var(--b1)}
+.copy-btn{background:rgba(64,129,195,.18);border:1px solid rgba(64,129,195,.38);color:var(--b3);padding:6px 14px;border-radius:7px;cursor:pointer;font-size:11px;font-weight:600;transition:all .15s;margin-top:7px}
+.copy-btn:hover{background:rgba(64,129,195,.3)}
+.copy-btn.ok{background:rgba(61,190,138,.18);border-color:rgba(61,190,138,.38);color:var(--gr)}
+
+/* specs panel */
+.specs-r{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:4px}
+.spec-b{background:var(--sf2);border:1px solid rgba(255,255,255,.07);border-radius:7px;padding:7px 11px;flex:1;min-width:100px}
+.spec-b label{font-size:8px;color:var(--mu);letter-spacing:.8px;text-transform:uppercase;display:block;margin-bottom:2px}
+.spec-b b{font-size:12px;color:var(--tx)}
+
+.empty{grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--mu)}
+.empty-icon{font-size:38px;margin-bottom:10px}
+.empty h3{font-size:14px;color:var(--tx);margin-bottom:5px}
+
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:3px}
+@media(max-width:600px){
+  .hdr{padding:10px 12px}
+  .main{padding:12px 12px 50px}
+  .grid{grid-template-columns:1fr}
+  .ht{gap:8px}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+<div class="hi">
+<div class="ht">
+  <img src="data:image/png;base64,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" alt="Movatis" class="logo">
+  <div class="hsep"></div>
+  <div class="htxt">Catalogue Pool Technologie<b>TARIFS EN VIGUEUR AU 15/05/2026</b></div>
+  <div class="htag">N° 204175 · Movatis Piscine &amp; Spa</div>
+</div>
+<div class="sw">
+  <span class="si">&#9906;</span>
+  <input class="sb" id="sb" type="text" placeholder="Référence (ex: ELPO24NPSA-G4NM08) ou nom de produit…" autocomplete="off" spellcheck="false">
+  <button class="cb" id="cb" onclick="clearS()">✕</button>
+  <div class="ac" id="ac"></div>
+</div>
+</div>
+</div>
+
+<div class="main">
+<div class="stats">
+  <div class="chip">📦 <b id="tot">0</b> références</div>
+  <div class="chip">📅 Tarifs au 15/05/2026</div>
+  <div class="chip">📞 Ambroise DUBACH · 07 89 35 88 36</div>
+</div>
+<div class="rcnt" id="rcnt"></div>
+<div class="grid" id="grid"></div>
+</div>
+
+<div class="ov" id="ov" onclick="closeP()"></div>
+<div class="panel" id="panel">
+  <div class="ph" id="ph">
+    <button class="phc" onclick="closeP()">✕</button>
+    <div class="ph-badge" id="phBadge"></div>
+    <div class="ph-title" id="phTitle"></div>
+    <div class="ph-ref" id="phRef"></div>
+  </div>
+  <div class="pb" id="pb"></div>
+</div>
+
+<script>
+const P = [{"ref": "ELLO26NPSF-G0NM04", "name": "Minisalt® XS NPS 4/20", "section": "Électrolyseurs de sel", "vol": "20 m³", "gh": "4 g/h", "sonde": "—", "prix_pub": 776, "remise": 0.44, "id": "minisalt"}, {"ref": "ELLO26NPSF-G0NM06", "name": "Minisalt® XS NPS 6/30", "section": "Électrolyseurs de sel", "vol": "30 m³", "gh": "6 g/h", "sonde": "—", "prix_pub": 835, "remise": 0.44, "id": "minisalt"}, {"ref": "ELLO26NPSB-G0NM08", "name": "Minisalt® NPS 8/40", "section": "Électrolyseurs de sel", "vol": "40 m³", "gh": "8 g/h", "sonde": "—", "prix_pub": 901, "remise": 0.44, "id": "minisalt"}, {"ref": "ELLO26NPSB-G0NM12", "name": "Minisalt® NPS 12/60", "section": "Électrolyseurs de sel", "vol": "60 m³", "gh": "12 g/h", "sonde": "—", "prix_pub": 1126, "remise": 0.44, "id": "minisalt"}, {"ref": "ELLO26NPSB-G0HX16", "name": "Minisalt® NPS 16/80", "section": "Électrolyseurs de sel", "vol": "80 m³", "gh": "16 g/h", "sonde": "—", "prix_pub": 1277, "remise": 0.44, "id": "minisalt"}, {"ref": "ELLO26NPSB-G0HX23", "name": "Minisalt® NPS 23/120", "section": "Électrolyseurs de sel", "vol": "120 m³", "gh": "23 g/h", "sonde": "—", "prix_pub": 1538, "remise": 0.44, "id": "minisalt"}, {"ref": "ELLO26NPSB-G0HX30", "name": "Minisalt® NPS 30/160", "section": "Électrolyseurs de sel", "vol": "160 m³", "gh": "30 g/h", "sonde": "—", "prix_pub": 1846, "remise": 0.44, "id": "minisalt"}, {"ref": "ELCO25NPSB-G0NM08", "name": "Minisalt® Connect 8/40", "section": "Électrolyseurs de sel", "vol": "40 m³", "gh": "8 g/h", "sonde": "—", "prix_pub": 1106, "remise": 0.44, "id": "minisalt-connect"}, {"ref": "ELCO25NPSB-G0NM12", "name": "Minisalt® Connect 12/60", "section": "Électrolyseurs de sel", "vol": "60 m³", "gh": "12 g/h", "sonde": "—", "prix_pub": 1336, "remise": 0.44, "id": "minisalt-connect"}, {"ref": "ELCO25NPSB-G0HX16", "name": "Minisalt® Connect 16/80", "section": "Électrolyseurs de sel", "vol": "80 m³", "gh": "16 g/h", "sonde": "—", "prix_pub": 1507, "remise": 0.44, "id": "minisalt-connect"}, {"ref": "ELCO25NPSB-G0HX23", "name": "Minisalt® Connect 23/120", "section": "Électrolyseurs de sel", "vol": "120 m³", "gh": "23 g/h", "sonde": "—", "prix_pub": 1784, "remise": 0.44, "id": "minisalt-connect"}, {"ref": "ELCO25NPSB-G0HX30", "name": "Minisalt® Connect 30/160", "section": "Électrolyseurs de sel", "vol": "160 m³", "gh": "30 g/h", "sonde": "—", "prix_pub": 2105, "remise": 0.44, "id": "minisalt-connect"}, {"ref": "ELPH24NPSA-G4NM08", "name": "Justsalt® Duo 8/40", "section": "Combinés Sel/pH", "vol": "40 m³", "gh": "8 g/h", "sonde": "pH Blue", "prix_pub": 1528, "remise": 0.44, "id": "justsalt-duo"}, {"ref": "ELPH24NPSA-G4NM12", "name": "Justsalt® Duo 12/60", "section": "Combinés Sel/pH", "vol": "60 m³", "gh": "12 g/h", "sonde": "pH Blue", "prix_pub": 1793, "remise": 0.44, "id": "justsalt-duo"}, {"ref": "ELPH24NPSA-G4HX16", "name": "Justsalt® Duo 16/80", "section": "Combinés Sel/pH", "vol": "80 m³", "gh": "16 g/h", "sonde": "pH Blue", "prix_pub": 2047, "remise": 0.44, "id": "justsalt-duo"}, {"ref": "ELPH24NPSA-G4HX23", "name": "Justsalt® Duo 23/120", "section": "Combinés Sel/pH", "vol": "120 m³", "gh": "23 g/h", "sonde": "pH Blue", "prix_pub": 2313, "remise": 0.44, "id": "justsalt-duo"}, {"ref": "ELPH24NPSA-G4HX30", "name": "Justsalt® Duo 30/160", "section": "Combinés Sel/pH", "vol": "160 m³", "gh": "30 g/h", "sonde": "pH Blue", "prix_pub": 2644, "remise": 0.44, "id": "justsalt-duo"}, {"ref": "ELPO24NPSA-G4NM08", "name": "Justsalt® Pro 8/40", "section": "Combinés Sel/pH/ORP", "vol": "40 m³", "gh": "8 g/h", "sonde": "pH Blue + ORP Gold", "prix_pub": 1954, "remise": 0.44, "id": "justsalt-pro"}, {"ref": "ELPO24NPSA-G4NM12", "name": "Justsalt® Pro 12/60", "section": "Combinés Sel/pH/ORP", "vol": "60 m³", "gh": "12 g/h", "sonde": "pH Blue + ORP Gold", "prix_pub": 2220, "remise": 0.44, "id": "justsalt-pro"}, {"ref": "ELPO24NPSA-G4HX16", "name": "Justsalt® Pro 16/80", "section": "Combinés Sel/pH/ORP", "vol": "80 m³", "gh": "16 g/h", "sonde": "pH Blue + ORP Gold", "prix_pub": 2474, "remise": 0.44, "id": "justsalt-pro"}, {"ref": "ELPO24NPSA-G4HX23", "name": "Justsalt® Pro 23/120", "section": "Combinés Sel/pH/ORP", "vol": "120 m³", "gh": "23 g/h", "sonde": "pH Blue + ORP Gold", "prix_pub": 2739, "remise": 0.44, "id": "justsalt-pro"}, {"ref": "ELPO24NPSA-G4HX30", "name": "Justsalt® Pro 30/160", "section": "Combinés Sel/pH/ORP", "vol": "160 m³", "gh": "30 g/h", "sonde": "pH Blue + ORP Gold", "prix_pub": 3071, "remise": 0.44, "id": "justsalt-pro"}, {"ref": "ELPH25NPSP-G5NM08", "name": "Poolsquad® 8/40", "section": "Combinés Sel/pH PREMIUM", "vol": "40 m³", "gh": "8 g/h", "sonde": "pH Black", "prix_pub": 2004, "remise": 0.42, "id": "poolsquad"}, {"ref": "ELPH25NPSP-G5NM12", "name": "Poolsquad® 12/60", "section": "Combinés Sel/pH PREMIUM", "vol": "60 m³", "gh": "12 g/h", "sonde": "pH Black", "prix_pub": 2192, "remise": 0.42, "id": "poolsquad"}, {"ref": "ELPH25NPSP-G5HX16", "name": "Poolsquad® 16/80", "section": "Combinés Sel/pH PREMIUM", "vol": "80 m³", "gh": "16 g/h", "sonde": "pH Black", "prix_pub": 2447, "remise": 0.42, "id": "poolsquad"}, {"ref": "ELPH25NPSP-G5HX23", "name": "Poolsquad® 23/120", "section": "Combinés Sel/pH PREMIUM", "vol": "120 m³", "gh": "23 g/h", "sonde": "pH Black", "prix_pub": 2714, "remise": 0.42, "id": "poolsquad"}, {"ref": "ELPH25NPSP-G5HX30", "name": "Poolsquad® 30/160", "section": "Combinés Sel/pH PREMIUM", "vol": "160 m³", "gh": "30 g/h", "sonde": "pH Black", "prix_pub": 3046, "remise": 0.42, "id": "poolsquad"}, {"ref": "ELPO23NPSP-G5NM08", "name": "Poolsquad® Pro 8/40", "section": "Combinés Sel/pH/ORP PREMIUM", "vol": "40 m³", "gh": "8 g/h", "sonde": "pH Black + ORP Gold", "prix_pub": 2441, "remise": 0.42, "id": "poolsquad-pro"}, {"ref": "ELPO23NPSP-G5NM12", "name": "Poolsquad® Pro 12/60", "section": "Combinés Sel/pH/ORP PREMIUM", "vol": "60 m³", "gh": "12 g/h", "sonde": "pH Black + ORP Gold", "prix_pub": 2629, "remise": 0.42, "id": "poolsquad-pro"}, {"ref": "ELPO23NPSP-G5HX16", "name": "Poolsquad® Pro 16/80", "section": "Combinés Sel/pH/ORP PREMIUM", "vol": "80 m³", "gh": "16 g/h", "sonde": "pH Black + ORP Gold", "prix_pub": 2884, "remise": 0.42, "id": "poolsquad-pro"}, {"ref": "ELPO23NPSP-G5HX23", "name": "Poolsquad® Pro 23/120", "section": "Combinés Sel/pH/ORP PREMIUM", "vol": "120 m³", "gh": "23 g/h", "sonde": "pH Black + ORP Gold", "prix_pub": 3151, "remise": 0.42, "id": "poolsquad-pro"}, {"ref": "ELPO23NPSP-G5HX30", "name": "Poolsquad® Pro 30/160", "section": "Combinés Sel/pH/ORP PREMIUM", "vol": "160 m³", "gh": "30 g/h", "sonde": "pH Black + ORP Gold", "prix_pub": 3484, "remise": 0.42, "id": "poolsquad-pro"}, {"ref": "ELPA23NPSP-G5NM08", "name": "Poolsquad® Ampero 8/40", "section": "Combinés Sel/pH/Ampero", "vol": "40 m³", "gh": "8 g/h", "sonde": "pH Black + Cl Salt", "prix_pub": 4142, "remise": 0.4, "id": "poolsquad-ampero"}, {"ref": "ELPA23NPSP-G5NM12", "name": "Poolsquad® Ampero 12/60", "section": "Combinés Sel/pH/Ampero", "vol": "60 m³", "gh": "12 g/h", "sonde": "pH Black + Cl Salt", "prix_pub": 4315, "remise": 0.4, "id": "poolsquad-ampero"}, {"ref": "ELPA23NPSP-G5HX16", "name": "Poolsquad® Ampero 16/80", "section": "Combinés Sel/pH/Ampero", "vol": "80 m³", "gh": "16 g/h", "sonde": "pH Black + Cl Salt", "prix_pub": 4551, "remise": 0.4, "id": "poolsquad-ampero"}, {"ref": "ELPA23NPSP-G5HX23", "name": "Poolsquad® Ampero 23/120", "section": "Combinés Sel/pH/Ampero", "vol": "120 m³", "gh": "23 g/h", "sonde": "pH Black + Cl Salt", "prix_pub": 4793, "remise": 0.4, "id": "poolsquad-ampero"}, {"ref": "ELPA23NPSP-G5HX30", "name": "Poolsquad® Ampero 30/160", "section": "Combinés Sel/pH/Ampero", "vol": "160 m³", "gh": "30 g/h", "sonde": "pH Black + Cl Salt", "prix_pub": 5097, "remise": 0.4, "id": "poolsquad-ampero"}, {"ref": "ELLY24NPSA-G0VX15", "name": "Justsalt® UV NPS 50", "section": "Hybride UV / Ultra Low Salt®", "vol": "50 m³", "gh": "15 m³/h", "sonde": "—", "prix_pub": 2507, "remise": 0.4, "id": "justsalt-uv"}, {"ref": "ELLY24NPSA-G0VX25", "name": "Justsalt® UV NPS 100", "section": "Hybride UV / Ultra Low Salt®", "vol": "100 m³", "gh": "25 m³/h", "sonde": "—", "prix_pub": 2788, "remise": 0.4, "id": "justsalt-uv"}, {"ref": "ELPH24NPSP-G5VX15", "name": "Poolsquad® UV NPS 50", "section": "Hybride UV / Ultra Low Salt®", "vol": "50 m³", "gh": "15 m³/h", "sonde": "pH Black", "prix_pub": 3643, "remise": 0.4, "id": "poolsquad-uv"}, {"ref": "ELPH24NPSP-G5VX25", "name": "Poolsquad® UV NPS 100", "section": "Hybride UV / Ultra Low Salt®", "vol": "100 m³", "gh": "25 m³/h", "sonde": "pH Black", "prix_pub": 3916, "remise": 0.4, "id": "poolsquad-uv"}, {"ref": "ELPA24NPSP-G5VX15", "name": "Poolsquad® UV Ampero 50", "section": "Hybride UV / Ultra Low Salt®", "vol": "50 m³", "gh": "15 m³/h", "sonde": "pH Black + Cl Salt", "prix_pub": 5743, "remise": 0.4, "id": "poolsquad-uv"}, {"ref": "ELPA24NPSP-G5VX25", "name": "Poolsquad® UV Ampero 100", "section": "Hybride UV / Ultra Low Salt®", "vol": "100 m³", "gh": "25 m³/h", "sonde": "pH Black + Cl Salt", "prix_pub": 6016, "remise": 0.4, "id": "poolsquad-uv"}, {"ref": "EPOI24NPSP-G5NM08", "name": "Poolsquad® iPO ORP 8/40", "section": "Générateur chlore in-situ", "vol": "40 m³", "gh": "8 g/h", "sonde": "pH Black + ORP Gold", "prix_pub": 3874, "remise": 0.4, "id": "poolsquad-ipo"}, {"ref": "EPOI24NPSP-G5NM12", "name": "Poolsquad® iPO ORP 12/60", "section": "Générateur chlore in-situ", "vol": "60 m³", "gh": "12 g/h", "sonde": "pH Black + ORP Gold", "prix_pub": 3979, "remise": 0.4, "id": "poolsquad-ipo"}, {"ref": "EPOI24NPSP-G5NX16", "name": "Poolsquad® iPO ORP 16/80", "section": "Générateur chlore in-situ", "vol": "80 m³", "gh": "16 g/h", "sonde": "pH Black + ORP Gold", "prix_pub": 4084, "remise": 0.4, "id": "poolsquad-ipo"}, {"ref": "EPOI24NPSP-G5NX23", "name": "Poolsquad® iPO ORP 23/120", "section": "Générateur chlore in-situ", "vol": "120 m³", "gh": "23 g/h", "sonde": "pH Black + ORP Gold", "prix_pub": 4410, "remise": 0.4, "id": "poolsquad-ipo"}, {"ref": "EPOI24NPSP-G5NX30", "name": "Poolsquad® iPO ORP 30/160", "section": "Générateur chlore in-situ", "vol": "160 m³", "gh": "30 g/h", "sonde": "pH Black + ORP Gold", "prix_pub": 4541, "remise": 0.4, "id": "poolsquad-ipo"}, {"ref": "EPOI24NPSP-G5NZ45", "name": "Poolsquad® iPO ORP 45/200", "section": "Générateur chlore in-situ", "vol": "200 m³", "gh": "45 g/h", "sonde": "pH Black + ORP Gold", "prix_pub": 4672, "remise": 0.4, "id": "poolsquad-ipo"}, {"ref": "EPAI24NPSP-G5NM08", "name": "Poolsquad® iPO Ampero 8/40", "section": "Générateur chlore in-situ", "vol": "40 m³", "gh": "8 g/h", "sonde": "pH Black + Cl Fresh", "prix_pub": 6292, "remise": 0.4, "id": "poolsquad-ipo"}, {"ref": "EPAI24NPSP-G5NM12", "name": "Poolsquad® iPO Ampero 12/60", "section": "Générateur chlore in-situ", "vol": "60 m³", "gh": "12 g/h", "sonde": "pH Black + Cl Fresh", "prix_pub": 6354, "remise": 0.4, "id": "poolsquad-ipo"}, {"ref": "EPAI24NPSP-G5NX16", "name": "Poolsquad® iPO Ampero 16/80", "section": "Générateur chlore in-situ", "vol": "80 m³", "gh": "16 g/h", "sonde": "pH Black + Cl Fresh", "prix_pub": 6431, "remise": 0.4, "id": "poolsquad-ipo"}, {"ref": "EPAI24NPSP-G5NX23", "name": "Poolsquad® iPO Ampero 23/120", "section": "Générateur chlore in-situ", "vol": "120 m³", "gh": "23 g/h", "sonde": "pH Black + Cl Fresh", "prix_pub": 6601, "remise": 0.4, "id": "poolsquad-ipo"}, {"ref": "EPAI24NPSP-G5NX30", "name": "Poolsquad® iPO Ampero 30/160", "section": "Générateur chlore in-situ", "vol": "160 m³", "gh": "30 g/h", "sonde": "pH Black + Cl Fresh", "prix_pub": 6696, "remise": 0.4, "id": "poolsquad-ipo"}, {"ref": "EPAI24NPSP-G5NZ45", "name": "Poolsquad® iPO Ampero 45/200", "section": "Générateur chlore in-situ", "vol": "200 m³", "gh": "45 g/h", "sonde": "pH Black + Cl Fresh", "prix_pub": 6814, "remise": 0.4, "id": "poolsquad-ipo"}, {"ref": "STUV23NPSB-40", "name": "Mini® UV NPS 40", "section": "Stérilisateur UV", "vol": "40 m³", "gh": "—", "sonde": "—", "prix_pub": 400, "remise": 0.4, "id": "mini-uv"}, {"ref": "STUV23NPSB-80", "name": "Mini® UV NPS 80", "section": "Stérilisateur UV", "vol": "80 m³", "gh": "—", "sonde": "—", "prix_pub": 440, "remise": 0.4, "id": "mini-uv"}, {"ref": "DOOP23NPSP-G5", "name": "Dosipool® Pro", "section": "Dosage automatique", "vol": "120 m³", "gh": "—", "sonde": "ORP Gold + pH Black", "prix_pub": 1999, "remise": 0.42, "id": "dosipool"}, {"ref": "DOAP23NPSP-G5", "name": "Dosipool® Ampero", "section": "Dosage automatique", "vol": "120 m³", "gh": "—", "sonde": "Cl Fresh + pH Black", "prix_pub": 3905, "remise": 0.4, "id": "dosipool"}, {"ref": "REGU20NPSB-G1", "name": "MinipH® NPS", "section": "Régulateurs pH", "vol": "160 m³", "gh": "—", "sonde": "pH Amber", "prix_pub": 410, "remise": 0.44, "id": "miniph"}, {"ref": "REGU20NPSA-G1", "name": "JustpH® NPS", "section": "Régulateurs pH", "vol": "160 m³", "gh": "—", "sonde": "pH Blue", "prix_pub": 475, "remise": 0.44, "id": "justph"}, {"ref": "COOR20NPSB-G1", "name": "Mini Regul® NPS", "section": "Contrôleurs ORP", "vol": "160 m³", "gh": "—", "sonde": "ORP Gold", "prix_pub": 420, "remise": 0.44, "id": "mini-regul"}, {"ref": "COOP20NPSA-G2", "name": "Just Regul® NPS", "section": "Contrôleurs ORP", "vol": "160 m³", "gh": "—", "sonde": "ORP Gold + pH Blue", "prix_pub": 1000, "remise": 0.44, "id": "just-regul"}, {"ref": "REGU26ACSB-A1", "name": "MinipH® Aqua Control", "section": "Gamme ACS 2026", "vol": "160 m³", "gh": "—", "sonde": "pH Amber", "prix_pub": 380, "remise": 0.44, "id": "acs"}, {"ref": "REGU26ACSA-A2", "name": "JustpH® Aqua Control", "section": "Gamme ACS 2026", "vol": "160 m³", "gh": "—", "sonde": "pH Blue", "prix_pub": 475, "remise": 0.44, "id": "acs"}, {"ref": "DOOR26ACSB-A1", "name": "Mini Dosing® Aqua Control", "section": "Gamme ACS 2026", "vol": "120 m³", "gh": "—", "sonde": "ORP Gold", "prix_pub": 400, "remise": 0.44, "id": "acs"}, {"ref": "COOR26ACSB-A1", "name": "Mini Regul® Aqua Control", "section": "Gamme ACS 2026", "vol": "160 m³", "gh": "—", "sonde": "ORP Gold", "prix_pub": 400, "remise": 0.44, "id": "acs"}, {"ref": "DOOR26ACSA-A2", "name": "Just Dosing® Aqua Control", "section": "Gamme ACS 2026", "vol": "200 m³", "gh": "—", "sonde": "ORP Gold", "prix_pub": 490, "remise": 0.44, "id": "acs"}, {"ref": "COOP26ACSA-A2", "name": "Just Regul® Aqua Control", "section": "Gamme ACS 2026", "vol": "200 m³", "gh": "—", "sonde": "pH Blue + ORP Gold", "prix_pub": 780, "remise": 0.44, "id": "acs"}, {"ref": "DOOP26ACSA-G2", "name": "Just Dosing® Duo Aqua Control", "section": "Gamme ACS 2026", "vol": "120 m³", "gh": "—", "sonde": "pH Blue + ORP Gold", "prix_pub": 1090, "remise": 0.44, "id": "acs"}, {"ref": "CELM12TRA02P-PDCPOO", "name": "Cellule Monopolaire Transp. 2P", "section": "Cellules", "vol": "20 m³", "gh": "2 plaques", "sonde": "—", "prix_pub": 489, "remise": 0.4, "id": "cellules"}, {"ref": "CELM12TRA03P-PDCPOO", "name": "Cellule Monopolaire Transp. 3P", "section": "Cellules", "vol": "40 m³", "gh": "3 plaques", "sonde": "—", "prix_pub": 545, "remise": 0.4, "id": "cellules"}, {"ref": "CELM12TRA04P-PDCPOO", "name": "Cellule Monopolaire Transp. 4P", "section": "Cellules", "vol": "60 m³", "gh": "4 plaques", "sonde": "—", "prix_pub": 642, "remise": 0.4, "id": "cellules"}, {"ref": "CELM12TRA05P-PDCPOO", "name": "Cellule Monopolaire Transp. 5P", "section": "Cellules", "vol": "80 m³", "gh": "5 plaques", "sonde": "—", "prix_pub": 750, "remise": 0.4, "id": "cellules"}, {"ref": "CELM12TRA06P-PDCPOO", "name": "Cellule Monopolaire Transp. 6P", "section": "Cellules", "vol": "100 m³", "gh": "6 plaques", "sonde": "—", "prix_pub": 929, "remise": 0.4, "id": "cellules"}, {"ref": "CELX12TRA03P-PDCPOO", "name": "Cellule Mixte Transp. 3P", "section": "Cellules", "vol": "40 m³", "gh": "3 plaques", "sonde": "—", "prix_pub": 545, "remise": 0.4, "id": "cellules"}, {"ref": "CELX12TRA05P-PDCPOO", "name": "Cellule Mixte Transp. 5P", "section": "Cellules", "vol": "80 m³", "gh": "5 plaques", "sonde": "—", "prix_pub": 750, "remise": 0.4, "id": "cellules"}, {"ref": "CELX12TRA07P-PDCPOO", "name": "Cellule Mixte Transp. 7P", "section": "Cellules", "vol": "120 m³", "gh": "7 plaques", "sonde": "—", "prix_pub": 1003, "remise": 0.4, "id": "cellules"}, {"ref": "CELX12TRA09P-PDCPOO", "name": "Cellule Mixte Transp. 9P", "section": "Cellules", "vol": "160 m³", "gh": "9 plaques", "sonde": "—", "prix_pub": 1255, "remise": 0.4, "id": "cellules"}, {"ref": "ELTX21UV07P", "name": "Electrode ULS Mixte 7P", "section": "Cellules", "vol": "50 m³", "gh": "7 plaques", "sonde": "—", "prix_pub": 856, "remise": 0.4, "id": "cellules"}, {"ref": "ELTX21UV09P", "name": "Electrode ULS Mixte 9P", "section": "Cellules", "vol": "100 m³", "gh": "9 plaques", "sonde": "—", "prix_pub": 1121, "remise": 0.4, "id": "cellules"}, {"ref": "ELTX21UV11P", "name": "Electrode ULS Mixte 11P", "section": "Cellules", "vol": "150 m³", "gh": "11 plaques", "sonde": "—", "prix_pub": 1398, "remise": 0.4, "id": "cellules"}, {"ref": "CRMP23TRAN03P-PDCPOO", "name": "Cellule iPO Monopolaire 3P", "section": "Cellules iPO", "vol": "40 m³", "gh": "3 plaques", "sonde": "—", "prix_pub": 545, "remise": 0.4, "id": "cellules"}, {"ref": "CRMP23TRAN04P-PDCPOO", "name": "Cellule iPO Monopolaire 4P", "section": "Cellules iPO", "vol": "60 m³", "gh": "4 plaques", "sonde": "—", "prix_pub": 642, "remise": 0.4, "id": "cellules"}, {"ref": "CRX123TRAN05P-PDCPOO", "name": "Cellule iPO Mixte 5P", "section": "Cellules iPO", "vol": "80 m³", "gh": "5 plaques", "sonde": "—", "prix_pub": 750, "remise": 0.4, "id": "cellules"}, {"ref": "CRX123TRAN07P-PDCPOO", "name": "Cellule iPO Mixte 7P", "section": "Cellules iPO", "vol": "120 m³", "gh": "7 plaques", "sonde": "—", "prix_pub": 1003, "remise": 0.4, "id": "cellules"}, {"ref": "CRX323TRAN09P-PDCPOO", "name": "Cellule iPO Mixte 9P", "section": "Cellules iPO", "vol": "160 m³", "gh": "9 plaques", "sonde": "—", "prix_pub": 1255, "remise": 0.4, "id": "cellules"}, {"ref": "CET04P080-50MP", "name": "Electrode PICO Monopolaire 4P", "section": "Cellules", "vol": "20 m³", "gh": "4 plaques", "sonde": "—", "prix_pub": 312, "remise": 0.4, "id": "cellules"}, {"ref": "CET05P080-50MP", "name": "Electrode PICO Monopolaire 5P", "section": "Cellules", "vol": "30 m³", "gh": "5 plaques", "sonde": "—", "prix_pub": 350, "remise": 0.4, "id": "cellules"}, {"ref": "MESU003002-PDCPOO", "name": "Sonde pH AMBER", "section": "Sondes", "vol": "—", "gh": "—", "sonde": "Garantie 1 an", "prix_pub": 75, "remise": 1.0, "id": "sondes"}, {"ref": "MESU003003-PDCPOO", "name": "Sonde pH BLUE", "section": "Sondes", "vol": "—", "gh": "—", "sonde": "Garantie 2 ans", "prix_pub": 120, "remise": 1.0, "id": "sondes"}, {"ref": "MESU003001-PDCPOO", "name": "Sonde pH BLACK", "section": "Sondes", "vol": "—", "gh": "—", "sonde": "Garantie 3 ans", "prix_pub": 210, "remise": 1.0, "id": "sondes"}, {"ref": "MESU003206-PDC", "name": "Sonde ORP GOLD", "section": "Sondes", "vol": "—", "gh": "—", "sonde": "Garantie 1 an", "prix_pub": 159, "remise": 1.0, "id": "sondes"}, {"ref": "MESU003110-PDC", "name": "Sonde Cl Universelle", "section": "Sondes", "vol": "—", "gh": "—", "sonde": "Garantie 1 an", "prix_pub": 1780, "remise": 1.0, "id": "sondes"}, {"ref": "KITPOO24HOCO-ST", "name": "Kit Pool Command (mono-vitesse)", "section": "Indygo connecté", "vol": "—", "gh": "—", "sonde": "Horloge + Antenne", "prix_pub": 502, "remise": 0.4, "id": "indygo"}, {"ref": "KITPOO24COCO-ST", "name": "Coffret Pool Command (mono-vitesse)", "section": "Indygo connecté", "vol": "—", "gh": "—", "sonde": "Coffret + Antenne", "prix_pub": 868, "remise": 0.4, "id": "indygo"}, {"ref": "KITPOO24HOCO-VS", "name": "Kit Pool Command VS (var. vitesse)", "section": "Indygo connecté", "vol": "—", "gh": "—", "sonde": "Horloge + Antenne", "prix_pub": 611, "remise": 0.4, "id": "indygo"}, {"ref": "KITPOO24COCO-VS", "name": "Coffret Pool Command VS", "section": "Indygo connecté", "vol": "—", "gh": "—", "sonde": "Coffret + Antenne", "prix_pub": 888, "remise": 0.4, "id": "indygo"}, {"ref": "MODSOL24ANPG", "name": "Pool Guard (analyseur indoor)", "section": "Indygo connecté", "vol": "—", "gh": "—", "sonde": "Analyseur connecté", "prix_pub": 509, "remise": 0.4, "id": "indygo"}, {"ref": "MODSOL24ANPS", "name": "Pool Sense (analyseur flottant)", "section": "Indygo connecté", "vol": "—", "gh": "—", "sonde": "Flottant connecté", "prix_pub": 365, "remise": 0.4, "id": "indygo"}];
+const D = {"minisalt": {"titre": "Minisalt®", "badge": "Électrolyseur de sel", "points": ["Cellule autonettoyante par inversion de polarité à mémoire", "Fonctionnement dès 2,5 g/L de sel (NS) ou 1,5 g/L (LS)", "Mode Boost : surchloration 100% pendant 24h", "Mode Low : réduction de production (bâche, volet)", "Technologie Ultra Low Salt® disponible sur modèles LS", "Compatible connectivité Indygo e-Pool (option)", "Indicateur niveau de sel intégré — poids < 2 kg"], "livraison": ["Coffret électronique", "Cellule d'électrolyse", "Câble cellule 2m", "Câble alimentation 2m", "Collets + réductions", "Support fixation murale", "Manuel d'utilisation"], "garantie": "24 mois coffret + 24 mois cellule d'origine + extension 2 ans offerte"}, "minisalt-connect": {"titre": "Minisalt® Connect", "badge": "Électrolyseur de sel connecté", "points": ["Écran Smart Screen OLED — navigation intuitive (nouveauté 2025)", "Connectivité Indygo native — application e-Pool gratuite", "Cellule autonettoyante par inversion de polarité", "Mode Boost surchloration 100% / Mode Low production réduite", "Capteur de sel et de température inclus", "Technologie Ultra Low Salt® sur modèles LS", "Compatible pompes mono-vitesse et à vitesse variable"], "livraison": ["Coffret électronique OLED connecté", "Cellule d'électrolyse", "Câbles cellule + alimentation", "Collets + réductions", "Manuel d'utilisation"], "garantie": "24 mois coffret + 24 mois cellule + extension 2 ans offerte"}, "justsalt-duo": {"titre": "Justsalt® Duo", "badge": "Combiné Sel + pH", "points": ["Électrolyseur de sel + régulateur pH dans un seul boîtier", "Sonde pH Blue haute qualité — garantie 2 ans", "Pompe doseuse silencieuse pour injection pH-", "Mode Boost et Mode Low intégrés", "Mode Hivernage automatique", "Capteur de sel et de température inclus", "Pilotage e-Pool via Pool Command (en option)"], "livraison": ["Coffret électronique", "Cellule d'électrolyse", "Sonde pH Blue", "Pompe doseuse pH", "Kit hydraulique", "Manuel d'utilisation"], "garantie": "24 mois coffret + 24 mois cellule — Sonde pH Blue : 2 ans"}, "justsalt-pro": {"titre": "Justsalt® Pro", "badge": "Combiné Sel + pH + ORP", "points": ["Électrolyseur de sel + régulateur pH + contrôleur ORP — 3 en 1", "Sonde pH Blue de très haute qualité — garantie 2 ans", "Sonde ORP Gold — garantie 1 an", "Pompe doseuse silencieuse", "Mode Hivernage automatique", "Mode Boost surchloration / Mode Low", "Capteur de sel et de température inclus", "Pilotage e-Pool via Pool Command (en option)"], "livraison": ["Coffret électronique", "Cellule d'électrolyse", "Sonde pH Blue", "Sonde ORP Gold", "Pompe doseuse pH", "Kit hydraulique", "Manuel d'utilisation"], "garantie": "24 mois coffret + 24 mois cellule — pH Blue : 2 ans — ORP Gold : 1 an"}, "poolsquad": {"titre": "Poolsquad®", "badge": "Combiné Sel + pH — PREMIUM", "points": ["Électrolyseur de sel + régulateur pH — gamme PREMIUM", "Sonde pH Black haute précision — garantie 3 ans", "Pompe doseuse pH silencieuse et précise", "Option Kit Plug & Play ORP disponible", "Mode Boost / Mode Low / Mode Hivernage automatique", "Capteur de sel et de température inclus", "Pilotage application e-Pool via Pool Command (en option)"], "livraison": ["Coffret électronique PREMIUM", "Cellule d'électrolyse", "Sonde pH Black", "Pompe doseuse pH", "Kit hydraulique", "Manuel d'utilisation"], "garantie": "24 mois coffret + 24 mois cellule — Sonde pH Black : 3 ans"}, "poolsquad-pro": {"titre": "Poolsquad® Pro", "badge": "Combiné Sel + pH + ORP — PREMIUM", "points": ["Électrolyseur de sel + régulateur pH + contrôleur ORP — 3 en 1 PREMIUM", "Sonde pH Black haute précision — garantie 3 ans", "Sonde ORP Gold — garantie 1 an", "Pompe doseuse pH silencieuse", "Mode Boost / Mode Low / Mode Hivernage automatique", "Capteur de sel et de température inclus", "Pilotage application e-Pool via Pool Command (en option)"], "livraison": ["Coffret électronique PREMIUM", "Cellule d'électrolyse", "Sonde pH Black", "Sonde ORP Gold", "Pompe doseuse pH", "Kit hydraulique", "Manuel d'utilisation"], "garantie": "24 mois coffret + 24 mois cellule — pH Black : 3 ans — ORP Gold : 1 an"}, "poolsquad-ampero": {"titre": "Poolsquad® Ampero", "badge": "Combiné Sel + pH + Ampérométrique — PREMIUM", "points": ["Électrolyseur de sel + régulateur pH + sonde ampérométrique — AMPERO", "Sonde pH Black haute précision — garantie 3 ans", "Sonde Cl Salt ampérométrique — mesure chlore libre en temps réel", "Régulation ultra-précise sans temps de latence (vs ORP)", "Mode Boost / Mode Low / Mode Hivernage automatique", "Capteur de sel et de température inclus", "Pilotage application e-Pool via Pool Command (en option)"], "livraison": ["Coffret électronique AMPERO", "Cellule d'électrolyse", "Sonde pH Black", "Sonde Cl Salt", "Pompe doseuse pH", "Kit hydraulique", "Manuel d'utilisation"], "garantie": "24 mois coffret + 24 mois cellule — pH Black : 3 ans — Cl Salt : 1 an"}, "justsalt-uv": {"titre": "Justsalt® UV", "badge": "Hybride UV + Ultra Low Salt®", "points": ["Double technologie : réacteur UV-C + électrolyse Ultra Low Salt®", "0,5 g/L de sel seulement — 7 à 10× moins qu'un électrolyseur classique", "Eau ultra-douce, sans odeur, sans produits chimiques ajoutés", "Extension de garantie électrode ULS 2 ans disponible", "Idéal pour clientèle sensible aux irritants"], "livraison": ["Coffret électronique", "Réacteur UV-C", "Électrode Ultra Low Salt", "Câbles + kit hydraulique", "Manuel d'utilisation"], "garantie": "24 mois coffret — Extension électrode ULS 2 ans disponible"}, "poolsquad-uv": {"titre": "Poolsquad® UV", "badge": "Hybride UV + ULS + pH — PREMIUM", "points": ["Triple technologie : UV-C + ULS + régulateur pH automatique", "Sonde pH Black haute précision — garantie 3 ans", "0,5 g/L de sel seulement", "Option Kit Plug & Play ORP disponible", "Pompe doseuse pH silencieuse incluse", "Électrode ULS autonettoyante par inversion de polarité"], "livraison": ["Coffret électronique PREMIUM", "Réacteur UV-C", "Électrode ULS", "Sonde pH Black", "Pompe doseuse pH", "Kit hydraulique", "Manuel d'utilisation"], "garantie": "24 mois coffret — pH Black : 3 ans — Extension électrode ULS 2 ans disponible"}, "poolsquad-ipo": {"titre": "Poolsquad® iPO", "badge": "Générateur de chlore in-situ", "points": ["Génération de chlore in-situ — aucun sel dans le bassin", "Régulateur pH + contrôleur ORP ou ampérométrique intégré", "iPO ORP : sonde pH Black 3 ans + ORP Gold 1 an", "iPO Ampero : sonde pH Black 3 ans + Cl Fresh ampérométrique 1 an", "Option adoucisseur 4L disponible", "Traitement jusqu'à 200 m³ (45 g/h)", "Idéal piscines hôtelières, spas, bassins semi-collectifs"], "livraison": ["Coffret électronique", "Réacteur iPO", "Sonde(s) selon modèle", "Pompe doseuse pH", "Kit hydraulique", "Manuel d'utilisation"], "garantie": "24 mois coffret — pH Black : 3 ans — Sonde ORP/Cl : 1 an"}, "mini-uv": {"titre": "Mini® UV", "badge": "Stérilisateur UV", "points": ["Stérilisation UV-C en ligne — élimine bactéries et algues", "Réduit la consommation de chlore ou de sel de 30 à 50%", "Compatible tout type de traitement existant", "Lampe UV-C de rechange disponible", "Installation simple en ligne sur le circuit de filtration"], "livraison": ["Corps stérilisateur UV", "Lampe UV-C", "Raccords", "Manuel d'utilisation"], "garantie": "24 mois (hors lampe UV-C)"}, "dosipool": {"titre": "Dosipool® Pro / Ampero", "badge": "Dosage automatique chlore", "points": ["Dosage automatique chlore liquide ou brome", "Dosipool® Pro : contrôleur ORP Gold + régulateur pH Black", "Dosipool® Ampero : sonde Cl Fresh ampérométrique + pH Black", "Régulation ultra-précise du chlore libre en continu (Ampero)", "Compatible chlore liquide / brome / dioxyde de chlore"], "livraison": ["Coffret Dosipool®", "Sondes selon modèle", "2 pompes doseuses", "Kit hydraulique", "Manuel d'utilisation"], "garantie": "24 mois coffret — pH Black : 3 ans — ORP/Cl : 1 an"}, "miniph": {"titre": "MinipH®", "badge": "Régulateur pH — MINI", "points": ["Régulateur pH automatique — gamme MINI", "Sonde pH Amber — garantie 1 an", "Pompe doseuse intégrée", "Compatible tout traitement existant", "Chambre de mesure Uno disponible en option"], "livraison": ["Coffret MinipH®", "Sonde pH Amber", "Pompe doseuse", "Kit hydraulique", "Manuel d'utilisation"], "garantie": "24 mois coffret — Sonde pH Amber : 1 an"}, "justph": {"titre": "JustpH®", "badge": "Régulateur pH — JUST", "points": ["Régulateur pH automatique — gamme JUST", "Sonde pH Blue — garantie 2 ans", "Pompe doseuse silencieuse", "Chambre de mesure Uno disponible en option"], "livraison": ["Coffret JustpH®", "Sonde pH Blue", "Pompe doseuse", "Kit hydraulique", "Manuel d'utilisation"], "garantie": "24 mois coffret — Sonde pH Blue : 2 ans"}, "mini-regul": {"titre": "Mini Regul®", "badge": "Contrôleur ORP — MINI", "points": ["Contrôleur ORP pour piloter un électrolyseur selon le redox", "Sonde ORP Gold — garantie 1 an", "Chambre de mesure Uno disponible en option", "Compatible tout électrolyseur Pool Technologie"], "livraison": ["Coffret Mini Regul®", "Sonde ORP Gold", "Kit hydraulique", "Manuel d'utilisation"], "garantie": "24 mois coffret — Sonde ORP : 1 an"}, "just-regul": {"titre": "Just Regul®", "badge": "Contrôleur ORP + Régulateur pH — JUST", "points": ["Contrôleur ORP + régulateur pH — 2 en 1 gamme JUST", "Sonde ORP Gold — garantie 1 an", "Sonde pH Blue — garantie 2 ans", "2 pompes doseuses indépendantes", "Chambre de mesure Uno disponible en option"], "livraison": ["Coffret Just Regul®", "Sonde ORP Gold", "Sonde pH Blue", "2 pompes doseuses", "Kit hydraulique", "Manuel d'utilisation"], "garantie": "24 mois coffret — pH Blue : 2 ans — ORP Gold : 1 an"}, "acs": {"titre": "Gamme Aqua Control Series", "badge": "Nouvelle gamme 2026", "points": ["Nouvelle gamme dosage et régulation 2026 — design repensé", "MinipH® / JustpH® : régulation pH — sondes Amber ou Blue selon modèle", "Mini / Just Dosing® : dosage ORP automatique", "Mini / Just Regul® : contrôleur ORP", "Just Dosing® Duo : 2 pompes doseuses pH + chlore", "Chambre de mesure Uno disponible en option sur tous les modèles"], "livraison": ["Coffret ACS selon modèle", "Sonde(s) incluse(s)", "Pompe(s) doseuse(s)", "Kit hydraulique", "Manuel d'utilisation"], "garantie": "24 mois coffret — Amber 1 an / Blue 2 ans / ORP 1 an"}, "indygo": {"titre": "Indygo — Piscine connectée", "badge": "Application e-Pool gratuite", "points": ["Application e-Pool gratuite — iOS et Android", "Pool Command ST (pompes mono-vitesse) ou VS (vitesse variable)", "Pool Guard : analyseur indoor connecté", "Pool Sense : analyseur flottant connecté", "Pool Extender : 4 auxiliaires supplémentaires", "Module remplissage automatique", "Antenne LoRa-WiFi pour portée étendue", "Compatible tout appareil Pool Technologie"], "livraison": ["Horloge ou Coffret connecté", "Antenne relais LRMB", "Manuel d'utilisation", "Application e-Pool téléchargement gratuit"], "garantie": "36 mois coffret — Sonde : 12 mois"}, "cellules": {"titre": "Cellules d'électrolyse & Électrodes", "badge": "Pièces de rechange", "points": ["Cellules monopolaires ou mixtes — 2 à 9 plaques", "Cellules transparentes Gamme Pool", "Électrodes Ultra Low Salt (ULS) pour gamme hybride UV", "Cellules iPO pour générateurs de chlore in-situ", "Électrodes PICO pour Minisalt® XS", "Lampes UV-C de rechange disponibles", "Garantie 2 ans cellules d'origine"], "livraison": ["Cellule ou électrode selon référence", "Sans câble ni raccord (à commander séparément)"], "garantie": "24 mois cellules originales"}, "sondes": {"titre": "Sondes pH, ORP & Chlore", "badge": "Consommables", "points": ["Sonde pH Amber : garantie 1 an", "Sonde pH Blue : garantie 2 ans", "Sonde pH Black : garantie 3 ans", "Sonde ORP Gold : garantie 1 an", "Sonde Cl Universelle : mesure ampérométrique — garantie 1 an", "Gel et membrane de rechange disponibles", "Tarif sondes : Prix x1 (pas de remise distributeur)"], "livraison": ["Sonde selon référence", "Capuchon de protection (à commander séparément)"], "garantie": "Selon modèle : 1 à 3 ans"}};
+
+const SEC_C = {
+  "Électrolyseurs de sel":"#4081C3","Combinés Sel/pH":"#3A78B5",
+  "Combinés Sel/pH/ORP":"#3A78B5","Combinés Sel/pH PREMIUM":"#6F50B8",
+  "Combinés Sel/pH/ORP PREMIUM":"#6F50B8","Combinés Sel/pH/Ampero":"#B84040",
+  "Hybride UV / Ultra Low Salt®":"#2A8A6A","Générateur chlore in-situ":"#C06020",
+  "Stérilisateur UV":"#2A8A6A","Dosage automatique":"#3A78B5",
+  "Régulateurs pH":"#2A8040","Contrôleurs ORP":"#2A8040",
+  "Gamme ACS 2026":"#4081C3","Cellules":"#5A6878","Cellules iPO":"#5A6878",
+  "Sondes":"#5A6878","Indygo connecté":"#4081C3",
+};
+function cc(s){return SEC_C[s]||"#4081C3";}
+
+// ── CALCULS PRIX ─────────────────────────────────────────────────────────────
+// Prix public HT  = p.prix_pub              (affiché à tous)
+// Prix achat HT   = p.prix_pub * (1-remise) (caché, bouton dans panel)
+// Prix public TTC = p.prix_pub * 1.20       (= ce que le client final paie)
+function pubHT(p){return p.prix_pub;}
+function achatHT(p){return p.remise>=1?null:Math.round(p.prix_pub*(1-p.remise)*100)/100;}
+function pubTTC(p){return Math.round(p.prix_pub*1.20*100)/100;}
+function pct(p){return Math.round(p.remise*100);}
+function fmt(n){return new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:2}).format(n);}
+
+function match(p,q){
+  if(!q)return true;
+  const ql=q.toLowerCase().replace(/[-_\s]/g,'');
+  const rl=p.ref.toLowerCase().replace(/[-_\s]/g,'');
+  return rl.includes(ql)||p.name.toLowerCase().includes(q.toLowerCase())||
+    p.section.toLowerCase().includes(q.toLowerCase())||p.ref.toLowerCase().includes(q.toLowerCase());
+}
+
+const sb=document.getElementById('sb');
+const cbtn=document.getElementById('cb');
+const ac=document.getElementById('ac');
+let acIdx=-1,curQ='',curP=null,achatVisible=false;
+
+sb.addEventListener('input',e=>{
+  curQ=e.target.value.trim();
+  cbtn.classList.toggle('v',curQ.length>0);
+  showAC(curQ);renderGrid(curQ);
+});
+function clearS(){
+  sb.value='';curQ='';cbtn.classList.remove('v');
+  ac.classList.remove('op');renderGrid('');sb.focus();
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.sw'))ac.classList.remove('op');});
+
+sb.addEventListener('keydown',e=>{
+  const items=ac.querySelectorAll('.ar');
+  if(e.key==='ArrowDown'){e.preventDefault();acIdx=Math.min(acIdx+1,items.length-1);items.forEach((el,i)=>el.classList.toggle('sel',i===acIdx));}
+  else if(e.key==='ArrowUp'){e.preventDefault();acIdx=Math.max(acIdx-1,0);items.forEach((el,i)=>el.classList.toggle('sel',i===acIdx));}
+  else if(e.key==='Enter'&&acIdx>=0)items[acIdx]?.click();
+  else if(e.key==='Escape'){ac.classList.remove('op');closeP();}
+});
+
+function showAC(q){
+  if(!q||q.length<2){ac.classList.remove('op');return;}
+  const ms=P.filter(p=>match(p,q)).slice(0,12);
+  if(!ms.length){ac.innerHTML='<div class="no-r">Aucun résultat</div>';}
+  else{
+    ac.innerHTML=ms.map(p=>`<div class="ar" data-ref="${p.ref}">
+      <span class="ar-ref">${p.ref}</span>
+      <span class="ar-name">${p.name}</span>
+      <span class="ar-sec">${p.section}</span>
+      <span class="ar-price">${fmt(pubHT(p))} HT</span>
+    </div>`).join('');
+    ac.querySelectorAll('.ar').forEach(el=>{
+      el.addEventListener('click',()=>{
+        const ref=el.dataset.ref;
+        sb.value=ref;curQ=ref;
+        ac.classList.remove('op');cbtn.classList.add('v');
+        renderGrid(ref);
+        const found=P.find(p=>p.ref===ref);
+        if(found)openP(found);
+      });
+    });
+  }
+  acIdx=-1;ac.classList.add('op');
+}
+
+function renderGrid(q){
+  const grid=document.getElementById('grid');
+  const rcnt=document.getElementById('rcnt');
+  const filtered=P.filter(p=>match(p,q));
+  if(!filtered.length){
+    grid.innerHTML='<div class="empty"><div class="empty-icon">🔍</div><h3>Aucun produit trouvé</h3><p>Essayez une autre référence ou un nom de produit</p></div>';
+    rcnt.innerHTML='';return;
+  }
+  rcnt.innerHTML=q
+    ?`<span>${filtered.length}</span> résultat${filtered.length>1?'s':''} pour "<b>${q}</b>"`
+    :`<span>${filtered.length}</span> références — cliquer sur un produit pour le détail`;
+  const secs={};
+  filtered.forEach(p=>{if(!secs[p.section])secs[p.section]=[];secs[p.section].push(p);});
+  let html='';
+  for(const [sec,prods] of Object.entries(secs)){
+    const c=cc(sec);
+    html+=`<div class="sh"><span style="color:${c}">●</span> ${sec} <span>(${prods.length} réf.)</span></div>`;
+    prods.forEach(p=>{
+      const c=cc(p.section);
+      const ph=pubHT(p);
+      html+=`<div class="card" style="--cc:${c}" onclick="openP(P.find(x=>x.ref==='${p.ref}'))">
+        <div class="c-sec">${p.section}</div>
+        <div class="c-name">${p.name}</div>
+        <div class="c-ref">${p.ref}</div>
+        <div class="c-specs">
+          ${p.vol!=='—'?`<div class="sp">🏊 <b>${p.vol}</b></div>`:''}
+          ${p.gh!=='—'?`<div class="sp">⚡ <b>${p.gh}</b></div>`:''}
+          ${p.sonde!=='—'?`<div class="sp">🔬 ${p.sonde}</div>`:''}
+        </div>
+        <div class="c-prix">
+          <div class="c-pub">${fmt(ph)}<small>Tarif public HT</small></div>
+          <div class="c-tag">+ détail →</div>
+        </div>
+      </div>`;
+    });
+  }
+  grid.innerHTML=html;
+}
+
+function toggleAchat(){
+  achatVisible=!achatVisible;
+  const zone=document.getElementById('achat-zone');
+  const btn=document.getElementById('achat-btn');
+  if(zone)zone.classList.toggle('show',achatVisible);
+  if(btn){
+    btn.classList.toggle('revealed',achatVisible);
+    btn.innerHTML=achatVisible ? "🔒 Masquer mon prix achat" : "🔑 Afficher mon prix achat HT";
+  }
+}
+
+function makeCopyText(p,d){
+  const ph=pubHT(p);
+  const ah=achatHT(p);
+  const ttc=pubTTC(p);
+  let t=`${d.titre||p.name}\n${d.badge||p.section}\n`;
+  if(p.vol!=='—')t+=`Pour bassin jusqu\'à ${p.vol}\n`;
+  if(p.gh!=='—')t+=`Production : ${p.gh}\n`;
+  if(p.sonde!=='—')t+=`Sonde(s) incluse(s) : ${p.sonde}\n`;
+  t+=`\n`;
+  if(d.points)d.points.forEach(pt=>t+=`• ${pt}\n`);
+  t+=`\n`;
+  if(d.garantie)t+=`Garantie : ${d.garantie}\n\n`;
+  t+=`Tarif public HT : ${fmt(ph)}\n`;
+  t+=`Tarif public TTC : ${fmt(ttc)}\n`;
+  t+=`Réf. : ${p.ref}`;
+  return t;
+}
+
+function openP(p){
+  if(!p)return;
+  curP=p;achatVisible=false;
+  const d=D[p.id]||{};
+  const c=cc(p.section);
+  const ph=pubHT(p);
+  const ah=achatHT(p);
+  const ttc=pubTTC(p);
+
+  document.getElementById('phBadge').textContent=d.badge||p.section;
+  document.getElementById('phTitle').textContent=d.titre||p.name;
+  document.getElementById('phRef').textContent='↗ '+p.ref;
+  document.getElementById('ph').style.background=`linear-gradient(135deg,${c}99,${c}33)`;
+
+  // BLOC PRIX : tarif public HT + TTC visible toujours
+  // Prix achat caché derrière bouton
+  const prixHtml=`<div class="prix-panel">
+    <div class="px-row">
+      <span class="px-label">Tarif public HT</span>
+      <span class="px-val">${fmt(ph)}</span>
+    </div>
+    <div class="px-row">
+      <span class="px-label">Tarif public TTC <small style="font-size:9px">(TVA 20%)</small></span>
+      <span class="px-val blue">${fmt(ttc)}</span>
+    </div>
+    ${ah?`
+    <div style="margin-top:10px">
+      <button class="achat-btn" id="achat-btn" onclick="toggleAchat()">
+        🔑 Afficher mon prix d'achat HT
+      </button>
+      <div class="achat-zone" id="achat-zone">
+        <div class="az-row">
+          <span class="az-l">Prix d'achat Movatis HT</span>
+          <span class="az-v">${fmt(ah)}</span>
+        </div>
+        <div class="az-row">
+          <span class="az-l">Remise</span>
+          <span class="az-v sm">- ${pct(p)}% sur tarif public</span>
+        </div>
+        <div class="az-row">
+          <span class="az-l">Marge brute HT (si vente au tarif public)</span>
+          <span class="az-v sm">+ ${fmt(ph-ah)}</span>
+        </div>
+      </div>
+    </div>`:''}
+  </div>`;
+
+  const specsHtml=`<div class="specs-r">
+    ${p.vol!=='—'?`<div class="spec-b"><label>Volume bassin</label><b>${p.vol}</b></div>`:''}
+    ${p.gh!=='—'?`<div class="spec-b"><label>Production</label><b>${p.gh}</b></div>`:''}
+    ${p.sonde!=='—'?`<div class="spec-b"><label>Sonde(s)</label><b>${p.sonde}</b></div>`:''}
+  </div>`;
+
+  const ptsHtml=d.points?`<div class="ps"><div class="ps-ttl">Points clés</div>
+    <ul class="pts">${d.points.map(pt=>`<li>${pt}</li>`).join('')}</ul></div>`:'';
+
+  const livHtml=d.livraison?`<div class="ps"><div class="ps-ttl">Livré avec</div>
+    <div class="liv">${d.livraison.map(l=>`<div class="li">${l}</div>`).join('')}</div></div>`:'';
+
+  const garHtml=d.garantie?`<div class="ps"><div class="ps-ttl">Garantie</div>
+    <div class="gar">${d.garantie}</div></div>`:'';
+
+  const copyTxt=makeCopyText(p,d);
+  const copyHtml=`<div class="ps copy-w"><div class="ps-ttl">Copier la fiche</div>
+    <textarea class="copy-ta" id="cta" readonly>${copyTxt}</textarea>
+    <button class="copy-btn" id="cbtn2" onclick="doCopy()">📋 Copier dans le presse-papier</button>
+  </div>`;
+
+  document.getElementById('pb').innerHTML=prixHtml+specsHtml+ptsHtml+livHtml+garHtml+copyHtml;
+  document.getElementById('ov').classList.add('op');
+  document.getElementById('panel').classList.add('op');
+  document.body.style.overflow='hidden';
+}
+
+function closeP(){
+  document.getElementById('ov').classList.remove('op');
+  document.getElementById('panel').classList.remove('op');
+  document.body.style.overflow='';
+  curP=null;achatVisible=false;
+}
+
+function doCopy(){
+  const ta=document.getElementById('cta');
+  ta.select();ta.setSelectionRange(0,99999);
+  navigator.clipboard?.writeText(ta.value).then(()=>{
+    const b=document.getElementById('cbtn2');
+    b.textContent='✅ Copié !';b.classList.add('ok');
+    setTimeout(()=>{b.textContent='📋 Copier dans le presse-papier';b.classList.remove('ok');},2000);
+  }).catch(()=>{document.execCommand('copy');});
+}
+
+document.getElementById('tot').textContent=P.length;
+renderGrid('');
+</script>
+</body>
+</html>
